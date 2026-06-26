@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>✨ Career Pathfinder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(145deg, #fdf6f0, #f0e6ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            margin: 0;
+        }
+        .app-container {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            max-width: 680px;
+            width: 100%;
+            border-radius: 48px;
+            padding: 32px 26px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6b3cc9, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2px;
+        }
+        .subhead {
+            color: #4a3a5c;
+            font-size: 0.95rem;
+            font-weight: 400;
+            margin-bottom: 18px;
+            opacity: 0.8;
+            border-left: 4px solid #ffb3c6;
+            padding-left: 14px;
+        }
+        .badge-random {
+            display: inline-block;
+            background: #e0d6f0;
+            color: #4b2d6b;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 12px;
+            border-radius: 30px;
+            margin-left: 10px;
+            letter-spacing: 0.5px;
+        }
+        .badge-multi {
+            display: inline-block;
+            background: #fce4ec;
+            color: #b71c1c;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 14px;
+            border-radius: 30px;
+            margin-left: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ----- Name Screen ----- */
+        #nameScreen {
+            text-align: center;
+            padding: 20px 0;
+        }
+        #nameScreen .emoji-big {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+        #nameScreen .welcome-text {
+            font-size: 1.2rem;
+            color: #2d2438;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        .field-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .field-group label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #2d2438;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .field-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #eadeed;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            background: white;
+        }
+        .field-group input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 4px #ede9fe;
+        }
+        .btn {
+            padding: 16px 28px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.25s;
+            background: linear-gradient(135deg, #7c3aed, #c026d3);
+            color: white;
+            box-shadow: 0 8px 18px rgba(124, 58, 237, 0.3);
+            width: 100%;
+            letter-spacing: 0.3px;
+        }
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(124, 58, 237, 0.4);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ----- Quiz Screen ----- */
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: #e9e0f0;
+            border-radius: 20px;
+            margin: 14px 0 12px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #a78bfa, #f472b6);
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+        .question-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #7a6a8c;
+            margin-top: -8px;
+            margin-bottom: 12px;
+        }
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e1926;
+            margin-bottom: 14px;
+            line-height: 1.4;
+            min-height: 55px;
+        }
+        .selection-hint {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #6d28d9;
+            background: #ede9fe;
+            padding: 6px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .option-item {
+            background: white;
+            border: 2px solid #eadeed;
+            border-radius: 20px;
+            padding: 14px 18px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .option-item:hover {
+            border-color: #b8a0d4;
+            background: #faf7ff;
+            transform: scale(1.01);
+        }
+        .option-item input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #cbb7db;
+            border-radius: 6px;
+            margin-right: 16px;
+            flex-shrink: 0;
+            position: relative;
+            transition: 0.15s;
+            background: white;
+        }
+        .option-item input[type="checkbox"]:checked {
+            border-color: #7c3aed;
+            background-color: #7c3aed;
+            box-shadow: 0 0 0 3px #ede9fe;
+        }
+        .option-item input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            top: -2px;
+            left: 3px;
+            font-size: 18px;
+            color: white;
+            font-weight: 700;
+        }
+        .option-item label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2d2438;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        /* ----- Result Screen ----- */
+        .result-container {
+            animation: fadeIn 0.6s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e1926;
+            margin-bottom: 4px;
+        }
+        .result-title .user-name {
+            background: linear-gradient(135deg, #6b3cc9, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .result-sub {
+            color: #5b4b6e;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        .score-bars {
+            margin: 20px 0 24px 0;
+            background: #f4eff8;
+            border-radius: 24px;
+            padding: 18px 16px;
+        }
+        .score-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .score-row:last-child { margin-bottom: 0; }
+        .score-label {
+            width: 90px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #2d2438;
+            flex-shrink: 0;
+        }
+        .score-track {
+            flex: 1;
+            height: 12px;
+            background: #e2d6ec;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .score-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 40px;
+            background: linear-gradient(90deg, #a78bfa, #ec4899);
+            transition: width 1s ease;
+        }
+        .score-number {
+            width: 36px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #3b2a4a;
+            text-align: right;
+        }
+        .profile-card {
+            background: white;
+            border-radius: 28px;
+            padding: 20px 18px;
+            margin: 16px 0 14px 0;
+            border-left: 8px solid #7c3aed;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .profile-card h3 {
+            color: #4b2d6b;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        .profile-card .tag {
+            display: inline-block;
+            background: #ede9fe;
+            color: #5b21b6;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .rec-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rec-list li {
+            padding: 8px 0 8px 28px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%237c3aed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>') left center no-repeat;
+            background-size: 18px;
+            font-size: 0.95rem;
+            color: #1f1a2a;
+            border-bottom: 1px solid #f3edf9;
+        }
+        .rec-list li:last-child { border-bottom: none; }
+        .highlight-box {
+            background: #faf5ff;
+            border-radius: 20px;
+            padding: 14px 16px;
+            margin-top: 14px;
+        }
+        .highlight-box strong {
+            color: #6d28d9;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #cbb7db;
+            color: #4a3a5c;
+            font-weight: 600;
+            padding: 14px 20px;
+            border-radius: 40px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 16px;
+        }
+        .btn-secondary:hover {
+            background: #f3edf9;
+            border-color: #9a82b3;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 480px) {
+            .app-container { padding: 20px 16px; }
+            h1 { font-size: 1.6rem; }
+            .question-text { font-size: 1.1rem; }
+            .option-item { padding: 12px 14px; }
+            .score-label { width: 70px; font-size: 0.7rem; }
+            .result-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+
+    <!-- ========== NAME SCREEN ========== -->
+    <div id="nameScreen">
+        <div class="emoji-big">🚀</div>
+        <h1>✨ Career Pathfinder</h1>
+        <div class="welcome-text">
+            Let's discover your future superpower!<br />
+            Just tell us your name to get started.
+        </div>
+        <div class="field-group">
+            <label for="userName">Your Name</label>
+            <input type="text" id="userName" placeholder="e.g. Ananya Sharma" autocomplete="name" />
+        </div>
+        <button class="btn" id="startQuizBtn">🌟 Start the Quiz</button>
+        <p style="margin-top: 14px; font-size: 0.8rem; color: #7a6a8c;">
+            🎲 Questions shuffle every time — it's always fresh!
+        </p>
+    </div>
+
+    <!-- ========== QUIZ SCREEN ========== -->
+    <div id="quizScreen" class="hidden">
+        <h1>✨ Career Pathfinder <span class="badge-random">🎲 Fresh</span></h1>
+        <div class="subhead">
+            Pick <strong>at least 1</strong> (up to 2) answers that feel right.
+            <span class="badge-multi">☑️ 1 or 2</span>
+        </div>
+
+        <div class="progress-bar-bg">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+        <div class="question-counter" id="qCounter">1 / 10</div>
+
+        <div class="question-text" id="questionText">Loading...</div>
+        <div class="selection-hint">✏️ Selected: <span id="selectedCount">0</span> / 2 (1 compulsory)</div>
+        <div class="options-grid" id="optionsContainer"></div>
+        <button class="btn" id="nextBtn" disabled>Next →</button>
+    </div>
+
+    <!-- ========== RESULT SCREEN ========== -->
+    <div id="resultScreen" class="hidden">
+        <div class="result-container">
+            <div class="result-title">
+                🌟 Hey <span class="user-name" id="resultUserName">You</span>, you're a <span id="profileName">Visionary</span>!
+            </div>
+            <div class="result-sub" id="profileTagline">Here's what your superpowers say about your future.</div>
+
+            <div class="score-bars" id="scoreBarsContainer"></div>
+
+            <div class="profile-card">
+                <div class="tag" id="recommendedStreamTag">🎓 Recommended Stream</div>
+                <h3 id="profileTitle">Your Ideal Path</h3>
+                <p style="color: #3b2a4a; margin: 8px 0 0 0;" id="profileDesc">Description goes here.</p>
+            </div>
+
+            <div class="highlight-box">
+                <strong>📚 Suggested Academic Courses:</strong>
+                <ul class="rec-list" id="coursesList"></ul>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 8px;">
+                <strong>💼 Dream Professions:</strong>
+                <ul class="rec-list" id="professionsList"></ul>
+            </div>
+
+            <button class="btn-secondary" id="retakeBtn">🔄 Retake the Quiz (New Questions!)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ----- DOMAINS -----
+        const DOMAINS = {
+            ENGINEERING: 'engineering',
+            MEDICAL: 'medical',
+            BUSINESS: 'business',
+            CREATIVE: 'creative',
+            SOCIAL: 'social'
+        };
+
+        const DOMAIN_LABELS = {
+            engineering: '⚙️ Engineering & Tech',
+            medical: '🧬 Medical & Sciences',
+            business: '📊 Business & Commerce',
+            creative: '🎨 Arts & Design',
+            social: '🤝 Social & Humanities'
+        };
+
+        // ----- 16-QUESTION POOL (6 options each) -----
+        const QUESTION_POOL = [
+            { text: "If you had to study one subject deeply for life, what would it be?",
+              options: [
+                  { label: "Maths, Physics & Computers", domain: DOMAINS.ENGINEERING },
+                  { label: "Biology, Chemistry & Health", domain: DOMAINS.MEDICAL },
+                  { label: "Economics, Accounts & Business", domain: DOMAINS.BUSINESS },
+                  { label: "Art, Design, Literature & Music", domain: DOMAINS.CREATIVE },
+                  { label: "Psychology, Sociology & History", domain: DOMAINS.SOCIAL },
+                  { label: "Law, Politics & Governance", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "What kind of puzzles excite you the most?",
+              options: [
+                  { label: "Logic puzzles, coding, or building things", domain: DOMAINS.ENGINEERING },
+                  { label: "Understanding how living organisms work", domain: DOMAINS.MEDICAL },
+                  { label: "Strategy games, financial planning, or markets", domain: DOMAINS.BUSINESS },
+                  { label: "Visual patterns, creative writing, or designing", domain: DOMAINS.CREATIVE },
+                  { label: "Understanding people's emotions and helping them", domain: DOMAINS.SOCIAL },
+                  { label: "Debating ideas, philosophy, or ethics", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "What does your ideal work environment look like?",
+              options: [
+                  { label: "Lab, tech office, or workshop with tools", domain: DOMAINS.ENGINEERING },
+                  { label: "Hospital, clinic, or research institute", domain: DOMAINS.MEDICAL },
+                  { label: "Corporate office, bank, or startup hub", domain: DOMAINS.BUSINESS },
+                  { label: "Studio, museum, or flexible creative space", domain: DOMAINS.CREATIVE },
+                  { label: "School, community center, or NGO", domain: DOMAINS.SOCIAL },
+                  { label: "Courtroom, government office, or think-tank", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "How would your best friends describe you?",
+              options: [
+                  { label: "Analytical, curious, and logical", domain: DOMAINS.ENGINEERING },
+                  { label: "Caring, detail-oriented, and gentle", domain: DOMAINS.MEDICAL },
+                  { label: "Ambitious, organized, and a leader", domain: DOMAINS.BUSINESS },
+                  { label: "Imaginative, original, and full of ideas", domain: DOMAINS.CREATIVE },
+                  { label: "Understanding, patient, and a great listener", domain: DOMAINS.SOCIAL },
+                  { label: "Confident, persuasive, and outspoken", domain: DOMAINS.BUSINESS }
+              ] },
+            { text: "When you watch a movie, what grabs your attention the most?",
+              options: [
+                  { label: "Special effects, robotics, and science concepts", domain: DOMAINS.ENGINEERING },
+                  { label: "Medical scenarios or psychological depth", domain: DOMAINS.MEDICAL },
+                  { label: "Business deals, wealth, and strategic moves", domain: DOMAINS.BUSINESS },
+                  { label: "Cinematography, costumes, and visual beauty", domain: DOMAINS.CREATIVE },
+                  { label: "Relationships, emotions, and social messages", domain: DOMAINS.SOCIAL },
+                  { label: "Political intrigue, justice, and courtroom drama", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "If you had a huge sum of money, what would you most likely do?",
+              options: [
+                  { label: "Invent a new technology or product", domain: DOMAINS.ENGINEERING },
+                  { label: "Fund medical research or build a hospital", domain: DOMAINS.MEDICAL },
+                  { label: "Invest, start a business, or grow it further", domain: DOMAINS.BUSINESS },
+                  { label: "Build an art gallery, studio, or creative hub", domain: DOMAINS.CREATIVE },
+                  { label: "Start a charity, NGO, or help communities", domain: DOMAINS.SOCIAL },
+                  { label: "Set up a scholarship fund or educational institute", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "What is your biggest natural strength?",
+              options: [
+                  { label: "Problem-solving with logic and data", domain: DOMAINS.ENGINEERING },
+                  { label: "Attention to detail and caring for others", domain: DOMAINS.MEDICAL },
+                  { label: "Leadership, negotiation, and managing money", domain: DOMAINS.BUSINESS },
+                  { label: "Originality, self-expression, and aesthetics", domain: DOMAINS.CREATIVE },
+                  { label: "Empathy, communication, and patience", domain: DOMAINS.SOCIAL },
+                  { label: "Critical thinking and big-picture vision", domain: DOMAINS.BUSINESS }
+              ] },
+            { text: "Which school project would you enjoy the most?",
+              options: [
+                  { label: "Building a robot or writing a program", domain: DOMAINS.ENGINEERING },
+                  { label: "Dissecting a flower or studying cells", domain: DOMAINS.MEDICAL },
+                  { label: "Running a mock stock exchange or business fair", domain: DOMAINS.BUSINESS },
+                  { label: "Painting, making a film, or writing poetry", domain: DOMAINS.CREATIVE },
+                  { label: "Organizing a community fair or debating social issues", domain: DOMAINS.SOCIAL },
+                  { label: "Mock parliament or historical reenactment", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "What makes you feel truly proud of yourself?",
+              options: [
+                  { label: "Finding a bug in code or fixing a complex machine", domain: DOMAINS.ENGINEERING },
+                  { label: "Helping someone recover from illness or stress", domain: DOMAINS.MEDICAL },
+                  { label: "Closing a great deal or saving/investing wisely", domain: DOMAINS.BUSINESS },
+                  { label: "Finishing a beautiful art piece or writing something impactful", domain: DOMAINS.CREATIVE },
+                  { label: "Resolving a conflict or helping someone in need", domain: DOMAINS.SOCIAL },
+                  { label: "Winning a debate or influencing a decision", domain: DOMAINS.BUSINESS }
+              ] },
+            { text: "If you could have a superpower to make the world better, which would you choose?",
+              options: [
+                  { label: "Super Intelligence to solve global problems", domain: DOMAINS.ENGINEERING },
+                  { label: "Healing powers to cure diseases", domain: DOMAINS.MEDICAL },
+                  { label: "Create wealth and opportunities for all", domain: DOMAINS.BUSINESS },
+                  { label: "Reality-bending creativity to inspire the world", domain: DOMAINS.CREATIVE },
+                  { label: "Super Empathy to unite people and heal emotions", domain: DOMAINS.SOCIAL },
+                  { label: "Power of Persuasion to bring justice and peace", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "What do you usually do in your free time?",
+              options: [
+                  { label: "Read tech blogs, code, or tinker with gadgets", domain: DOMAINS.ENGINEERING },
+                  { label: "Watch medical dramas, read about animals, or do science experiments", domain: DOMAINS.MEDICAL },
+                  { label: "Play business sims, follow stock markets, or plan events", domain: DOMAINS.BUSINESS },
+                  { label: "Draw, paint, craft, or write stories", domain: DOMAINS.CREATIVE },
+                  { label: "Volunteer, chat with friends, or scroll through social causes", domain: DOMAINS.SOCIAL },
+                  { label: "Read about history, politics, or watch documentaries", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "Which subject feels the easiest and most natural to you at school?",
+              options: [
+                  { label: "Maths, Physics, or Computer Science", domain: DOMAINS.ENGINEERING },
+                  { label: "Biology or Chemistry", domain: DOMAINS.MEDICAL },
+                  { label: "Social Studies, Economics, or Business Studies", domain: DOMAINS.BUSINESS },
+                  { label: "Art, Music, or Language/Literature", domain: DOMAINS.CREATIVE },
+                  { label: "English, History, or Psychology", domain: DOMAINS.SOCIAL },
+                  { label: "Political Science, Geography, or Sociology", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "In a group project, what role do you naturally take?",
+              options: [
+                  { label: "The problem-solver who figures out the tricky parts", domain: DOMAINS.ENGINEERING },
+                  { label: "The caretaker who makes sure everyone is okay and details are perfect", domain: DOMAINS.MEDICAL },
+                  { label: "The leader who organizes and delegates tasks", domain: DOMAINS.BUSINESS },
+                  { label: "The creative one who comes up with unique ideas", domain: DOMAINS.CREATIVE },
+                  { label: "The peacemaker who listens and resolves conflicts", domain: DOMAINS.SOCIAL },
+                  { label: "The researcher who gathers facts and data", domain: DOMAINS.ENGINEERING }
+              ] },
+            { text: "What type of online content are you most drawn to?",
+              options: [
+                  { label: "Tech reviews, science experiments, or futuristic concepts", domain: DOMAINS.ENGINEERING },
+                  { label: "Health tips, animal rescue videos, or medical discoveries", domain: DOMAINS.MEDICAL },
+                  { label: "Finance hacks, business podcasts, or entrepreneurial stories", domain: DOMAINS.BUSINESS },
+                  { label: "Art tutorials, fashion, makeup, or creative writing", domain: DOMAINS.CREATIVE },
+                  { label: "Inspirational talks, social issues, or mental health awareness", domain: DOMAINS.SOCIAL },
+                  { label: "History, geopolitics, or documentary deep-dives", domain: DOMAINS.SOCIAL }
+              ] },
+            { text: "If you had to give a presentation at school, what topic would you pick?",
+              options: [
+                  { label: "How AI will change the world", domain: DOMAINS.ENGINEERING },
+                  { label: "The wonders of the human heart", domain: DOMAINS.MEDICAL },
+                  { label: "How to manage your money wisely", domain: DOMAINS.BUSINESS },
+                  { label: "The history of art and its impact", domain: DOMAINS.CREATIVE },
+                  { label: "How to improve mental health in teens", domain: DOMAINS.SOCIAL },
+                  { label: "Climate change and sustainable solutions", domain: DOMAINS.ENGINEERING }
+              ] },
+            { text: "What kind of games do you enjoy playing the most?",
+              options: [
+                  { label: "Strategy games, puzzles, or coding games", domain: DOMAINS.ENGINEERING },
+                  { label: "Simulation games (like The Sims) or Animal Crossing", domain: DOMAINS.MEDICAL },
+                  { label: "Monopoly, business tycoon games, or resource management", domain: DOMAINS.BUSINESS },
+                  { label: "Creative games like Minecraft (building) or Roblox", domain: DOMAINS.CREATIVE },
+                  { label: "Story-rich adventures or role-playing games", domain: DOMAINS.SOCIAL },
+                  { label: "Sports games or competitive multiplayer", domain: DOMAINS.BUSINESS }
+              ] }
+        ];
+
+        // ----- STATE -----
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let answers = [];
+        let scores = { engineering: 0, medical: 0, business: 0, creative: 0, social: 0 };
+        let userName = '';
+
+        // ----- DOM REFS -----
+        const nameScreen = document.getElementById('nameScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const userNameInput = document.getElementById('userName');
+        const startQuizBtn = document.getElementById('startQuizBtn');
+
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        const qCounter = document.getElementById('qCounter');
+        const selectedCountSpan = document.getElementById('selectedCount');
+
+        const resultUserName = document.getElementById('resultUserName');
+        const profileNameSpan = document.getElementById('profileName');
+        const profileTagline = document.getElementById('profileTagline');
+        const scoreBarsContainer = document.getElementById('scoreBarsContainer');
+        const recommendedStreamTag = document.getElementById('recommendedStreamTag');
+        const profileTitle = document.getElementById('profileTitle');
+        const profileDesc = document.getElementById('profileDesc');
+        const coursesList = document.getElementById('coursesList');
+        const professionsList = document.getElementById('professionsList');
+        const retakeBtn = document.getElementById('retakeBtn');
+
+        // ----- HELPER: SHUFFLE -----
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function selectRandomQuestions(pool, count = 10) {
+            const shuffled = shuffleArray([...pool]);
+            return shuffled.slice(0, count);
+        }
+
+        // ----- RENDER QUESTION -----
+        function renderQuestion(index) {
+            if (!activeQuestions.length || index >= activeQuestions.length) return;
+            const q = activeQuestions[index];
+            questionText.textContent = q.text;
+            optionsContainer.innerHTML = '';
+
+            const shuffledOptions = shuffleArray([...q.options]);
+            const prevSelected = answers[index] || [];
+
+            shuffledOptions.forEach((opt, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'option-item';
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.value = opt.domain;
+                checkbox.id = `opt_${index}_${idx}`;
+
+                if (prevSelected.includes(opt.domain)) {
+                    checkbox.checked = true;
+                }
+
+                const label = document.createElement('label');
+                label.htmlFor = `opt_${index}_${idx}`;
+                label.textContent = opt.label;
+
+                wrapper.appendChild(checkbox);
+                wrapper.appendChild(label);
+                optionsContainer.appendChild(wrapper);
+
+                wrapper.addEventListener('click', function(e) {
+                    const cb = this.querySelector('input[type="checkbox"]');
+                    if (!cb) return;
+
+                    if (!cb.checked) {
+                        const currentSelected = getCurrentSelected();
+                        if (currentSelected.length >= 2) {
+                            cb.checked = false;
+                            cb.style.outline = '2px solid #f44336';
+                            setTimeout(() => cb.style.outline = '', 300);
+                            return;
+                        }
+                        cb.checked = true;
+                    } else {
+                        cb.checked = false;
+                    }
+                    updateSelectionForQuestion(index);
+                });
+
+                checkbox.addEventListener('change', function(e) {
+                    if (this.checked) {
+                        const currentSelected = getCurrentSelected();
+                        if (currentSelected.length > 2) {
+                            this.checked = false;
+                            return;
+                        }
+                    }
+                    updateSelectionForQuestion(index);
+                });
+            });
+
+            function getCurrentSelected() {
+                const checkboxes = optionsContainer.querySelectorAll('input[type="checkbox"]');
+                const selected = [];
+                checkboxes.forEach(cb => {
+                    if (cb.checked) selected.push(cb.value);
+                });
+                return selected;
+            }
+
+            function updateSelectionForQuestion(idx) {
+                let selected = getCurrentSelected();
+                if (selected.length > 2) {
+                    const checkboxes = optionsContainer.querySelectorAll('input[type="checkbox"]');
+                    let checkedCount = 0;
+                    for (let cb of checkboxes) {
+                        if (cb.checked) {
+                            checkedCount++;
+                            if (checkedCount > 2) {
+                                cb.checked = false;
+                            }
+                        }
+                    }
+                    selected = getCurrentSelected();
+                }
+                answers[idx] = selected;
+                const count = selected.length;
+                selectedCountSpan.textContent = count;
+                nextBtn.disabled = (count < 1);
+            }
+
+            const initSelected = getCurrentSelected();
+            answers[index] = initSelected;
+            selectedCountSpan.textContent = initSelected.length;
+            nextBtn.disabled = (initSelected.length < 1);
+
+            const total = activeQuestions.length;
+            const progress = ((index + 1) / total) * 100;
+            progressFill.style.width = `${progress}%`;
+            qCounter.textContent = `${index + 1} / ${total}`;
+        }
+
+        // ----- COMPUTE RESULT -----
+        function computeResult() {
+            scores = { engineering: 0, medical: 0, business: 0, creative: 0, social: 0 };
+            answers.forEach(domainArray => {
+                if (Array.isArray(domainArray)) {
+                    domainArray.forEach(domain => {
+                        if (domain && scores[domain] !== undefined) {
+                            scores[domain] += 1;
+                        }
+                    });
+                }
+            });
+
+            const sorted = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+            const primary = sorted[0];
+            const secondary = sorted[1];
+            return getProfileData(primary, secondary, scores);
+        }
+
+        function getProfileData(primary, secondary, scoreMap) {
+            const profiles = {
+                engineering: {
+                    name: 'Innovator & Builder',
+                    tagline: 'You think in systems, logic, and solutions.',
+                    stream: '🔬 Science (PCM) - Physics, Chemistry, Maths',
+                    title: 'Engineer, Technologist, or Architect',
+                    desc: 'You love figuring out how things work and making them better. Your strength lies in analytical thinking, coding, and building real-world solutions.',
+                    courses: ['B.Tech / B.E. (CS, AI, Mechanical, Electrical)', 'B.Arch (Architecture)', 'BCA / MCA', 'B.Sc (Physics / Mathematics)'],
+                    professions: ['Software Engineer', 'AI/ML Specialist', 'Aerospace Engineer', 'Civil/Structural Engineer', 'Data Scientist', 'Robotics Engineer']
+                },
+                medical: {
+                    name: 'Healer & Researcher',
+                    tagline: 'You care deeply about life, health, and well-being.',
+                    stream: '🔬 Science (PCB) - Physics, Chemistry, Biology',
+                    title: 'Doctor, Dentist, or Life Scientist',
+                    desc: 'You have a natural empathy and fascination for the human body. You thrive in healing, research, or nutrition.',
+                    courses: ['MBBS (Medicine)', 'BDS (Dentistry)', 'B.Sc (Biotech, Microbiology, Nursing)', 'B.Pharma', 'BPT (Physiotherapy)'],
+                    professions: ['Physician/Surgeon', 'Dentist', 'Clinical Researcher', 'Nutritionist', 'Veterinarian', 'Genetic Counselor']
+                },
+                business: {
+                    name: 'Strategist & Leader',
+                    tagline: 'You see opportunity where others see chaos.',
+                    stream: '📈 Commerce - Accounts, Economics, Business Studies',
+                    title: 'Entrepreneur, CA, or Management Professional',
+                    desc: 'You have a sharp mind for money, markets, and leadership. You enjoy strategy, organization, and scaling things.',
+                    courses: ['B.Com (Hons)', 'BBA / BMS', 'CA / CS / CMA', 'BA (Economics)', 'Integrated MBA'],
+                    professions: ['Chartered Accountant', 'Investment Banker', 'Marketing Manager', 'Entrepreneur', 'HR Director', 'Financial Analyst']
+                },
+                creative: {
+                    name: 'Creator & Visionary',
+                    tagline: 'You see the world through a lens of color, story, and beauty.',
+                    stream: '🎨 Arts / Humanities - Literature, Fine Arts, Design',
+                    title: 'Designer, Artist, or Media Professional',
+                    desc: 'You possess a vivid imagination and a unique aesthetic sense. You express ideas through visuals, words, or sounds.',
+                    courses: ['B.Des (Fashion, UI/UX, Product)', 'B.Arch', 'BA (Fine Arts, Literature, Journalism)', 'BMM / BJMC'],
+                    professions: ['Fashion Designer', 'UI/UX Designer', 'Architect', 'Content Creator / Writer', 'Graphic Designer', 'Film Director', 'Animator']
+                },
+                social: {
+                    name: 'Empath & Changemaker',
+                    tagline: 'You feel deeply and want to make a difference in lives.',
+                    stream: '🧑‍🏫 Humanities / Social Sciences - Psychology, Sociology, Pol Science',
+                    title: 'Psychologist, Teacher, or Social Worker',
+                    desc: 'You are compassionate, intuitive, and an excellent communicator. You find purpose in helping individuals and communities.',
+                    courses: ['BA (Psychology, Sociology, Social Work)', 'B.Ed', 'LLB (Law)', 'BA (Public Administration)', 'B.Sc (Counselling Psychology)'],
+                    professions: ['Clinical Psychologist', 'School Teacher / Professor', 'Lawyer', 'NGO Director', 'HR Specialist', 'Corporate Trainer']
+                }
+            };
+
+            let primaryProfile = profiles[primary] || profiles.engineering;
+            let secondaryNote = '';
+            if (secondary && secondary !== primary) {
+                const secLabel = DOMAIN_LABELS[secondary] || '';
+                secondaryNote = ` You also show strong traits in ${secLabel}.`;
+            }
+
+            return {
+                ...primaryProfile,
+                secondaryNote: secondaryNote,
+                primaryKey: primary,
+                scores: scoreMap
+            };
+        }
+
+        // ----- RENDER RESULT (PERSONALIZED) -----
+        function renderResult(profile) {
+            // Personalize the result with the user's name
+            resultUserName.textContent = userName || 'You';
+            profileNameSpan.textContent = profile.name;
+            profileTagline.textContent = profile.tagline + (profile.secondaryNote || '');
+            recommendedStreamTag.textContent = `🎓 ${profile.stream}`;
+            profileTitle.textContent = profile.title;
+            profileDesc.textContent = profile.desc + ' ' + (profile.secondaryNote || '');
+
+            // Score bars
+            scoreBarsContainer.innerHTML = '';
+            const sortedDomains = Object.keys(profile.scores).sort((a,b) => profile.scores[b] - profile.scores[a]);
+            const maxScore = Math.max(...Object.values(profile.scores), 1);
+
+            sortedDomains.forEach(domain => {
+                const score = profile.scores[domain];
+                const percent = Math.round((score / maxScore) * 100);
+                const row = document.createElement('div');
+                row.className = 'score-row';
+                row.innerHTML = `
+                    <div class="score-label">${DOMAIN_LABELS[domain] || domain}</div>
+                    <div class="score-track">
+                        <div class="score-fill" style="width: ${percent}%;"></div>
+                    </div>
+                    <div class="score-number">${score}</div>
+                `;
+                scoreBarsContainer.appendChild(row);
+            });
+
+            // Courses & Professions
+            coursesList.innerHTML = '';
+            profile.courses.forEach(c => { const li = document.createElement('li'); li.textContent = c; coursesList.appendChild(li); });
+
+            professionsList.innerHTML = '';
+            profile.professions.forEach(p => { const li = document.createElement('li'); li.textContent = p; professionsList.appendChild(li); });
+
+            // Show result screen
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            document.querySelector('.app-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ----- NAVIGATION -----
+        function goToNext() {
+            if (nextBtn.disabled) return;
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion(currentIndex);
+            } else {
+                const profile = computeResult();
+                renderResult(profile);
+            }
+        }
+
+        // ----- START QUIZ (from name screen) -----
+        function startQuiz() {
+            const name = userNameInput.value.trim();
+            if (!name) {
+                userNameInput.style.borderColor = '#e74c3c';
+                userNameInput.style.boxShadow = '0 0 0 4px #fde8e8';
+                userNameInput.focus();
+                return;
+            }
+            userName = name;
+            userNameInput.style.borderColor = '';
+            userNameInput.style.boxShadow = '';
+
+            // Prepare quiz
+            activeQuestions = selectRandomQuestions(QUESTION_POOL, 10);
+            currentIndex = 0;
+            answers = [];
+            scores = { engineering: 0, medical: 0, business: 0, creative: 0, social: 0 };
+
+            nameScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            resultScreen.classList.add('hidden');
+            renderQuestion(0);
+            document.querySelector('.app-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ----- RETRY -----
+        function retryQuiz() {
+            // Go back to name screen with the name pre-filled
+            userNameInput.value = userName;
+            nameScreen.classList.remove('hidden');
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            document.querySelector('.app-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ----- EVENT LISTENERS -----
+        startQuizBtn.addEventListener('click', startQuiz);
+        nextBtn.addEventListener('click', goToNext);
+        retakeBtn.addEventListener('click', retryQuiz);
+
+        userNameInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                startQuiz();
+            }
+        });
+
+        userNameInput.addEventListener('focus', function() {
+            this.style.borderColor = '';
+            this.style.boxShadow = '';
+        });
+
+        // Allow Enter key on options? Not needed, they use checkboxes.
+
+        console.log('🚀 Career Pathfinder loaded!');
+    })();
+</script>
+
+</body>
+</html>
